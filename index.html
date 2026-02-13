@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my babi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+            transition: background 0.5s ease, color 0.5s ease;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff9eb5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+        }
+        
+        /* Heart cursor for all clickable elements - override all cursor styles */
+        button, .envelope, a, .nav-button, .back-button, .dark-mode-toggle, .audio-toggle, .envelope-slide, .card {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff69b4" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, pointer !important;
+        }
+        
+        /* Ensure heart cursor on hover states too */
+        button:hover, .envelope:hover, .nav-button:hover, .back-button:hover, .dark-mode-toggle:hover, .audio-toggle:hover {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff69b4" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, pointer !important;
+        }
+        
+        /* Active states */
+        button:active, .envelope:active, .nav-button:active, .back-button:active, .dark-mode-toggle:active, .audio-toggle:active {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff69b4" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, pointer !important;
+        }
+
+        /* Dark mode */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .card {
+            background: rgba(30, 30, 50, 0.95);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .card.show {
+            background: rgba(30, 30, 50, 0.98);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .greeting {
+            color: #d4a5a5;
+        }
+
+        body.dark-mode .message {
+            color: #d0d0d0;
+        }
+
+        body.dark-mode .signature {
+            color: #c8968b;
+        }
+
+        body.dark-mode .date {
+            color: #999;
+        }
+
+        body.dark-mode .nav-button,
+        body.dark-mode .back-button {
+            background: rgba(30, 30, 50, 0.95);
+            border-color: rgba(255, 182, 193, 0.5);
+            color: #ff9eb5;
+        }
+
+        body.dark-mode .nav-button:hover,
+        body.dark-mode .back-button:hover {
+            background: rgba(40, 40, 60, 1);
+        }
+
+        body.dark-mode::before {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 182, 193, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 192, 203, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 228, 225, 0.05) 0%, transparent 50%);
+        }
+
+        /* Prevent body overflow when envelope is opened */
+        body.envelope-opened {
+            overflow: hidden;
+        }
+
+        /* Carousel Container */
+        .carousel-container {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            perspective: 1500px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Title Header Above Roses */
+        .anniversary-header {
+            text-align: center;
+            margin-bottom: 30px;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .anniversary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #ff9eb5;
+            text-shadow: 
+                0 2px 10px rgba(255, 158, 181, 0.5),
+                0 4px 20px rgba(255, 158, 181, 0.3);
+            margin-bottom: 15px;
+            animation: titleGlow 3s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 2px 10px rgba(255, 158, 181, 0.5),
+                    0 4px 20px rgba(255, 158, 181, 0.3);
+            }
+            50% {
+                text-shadow: 
+                    0 2px 15px rgba(255, 158, 181, 0.8),
+                    0 4px 30px rgba(255, 158, 181, 0.6),
+                    0 6px 40px rgba(255, 158, 181, 0.4);
+            }
+        }
+
+        /* Romantic Quote Rotator */
+        .romantic-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: rgba(255, 182, 193, 0.9);
+            font-style: italic;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .romantic-quote.fade-out {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        .romantic-quote.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.dark-mode .anniversary-title {
+            color: #ff9eb5;
+            text-shadow: 
+                0 2px 10px rgba(255, 158, 181, 0.6),
+                0 4px 20px rgba(255, 158, 181, 0.4);
+        }
+
+        body.dark-mode .romantic-quote {
+            color: rgba(255, 182, 193, 0.95);
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: visible;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelopes-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope-slide {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+        }
+
+        /* Center envelope (large) */
+        .envelope-slide.center {
+            z-index: 3;
+            transform: translateX(0) scale(1) translateZ(0);
+        }
+
+        .envelope-slide.center .envelope {
+            animation: subtleGlow 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(255, 182, 193, 0.4));
+        }
+
+        @keyframes subtleGlow {
+            0%, 100% {
+                filter: drop-shadow(0 10px 30px rgba(255, 182, 193, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 15px 40px rgba(255, 182, 193, 0.6));
+            }
+        }
+
+        /* Left envelope (small) */
+        .envelope-slide.prev {
+            z-index: 1;
+            transform: translateX(-280px) scale(0.6) translateZ(-200px);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Right envelope (small) */
+        .envelope-slide.next {
+            z-index: 1;
+            transform: translateX(280px) scale(0.6) translateZ(-200px);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Hidden envelopes */
+        .envelope-slide.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(0) scale(0.4) translateZ(-400px);
+        }
+
+        /* When envelope is opened - hide other envelopes and center the opened one */
+        .carousel-container.envelope-opened .envelope-slide:not(.opened) {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0) translateZ(-500px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-container.envelope-opened .envelope-slide.opened {
+            position: fixed;
+            top: 50% !important;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1) translateZ(0);
+            z-index: 100;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.8s ease;
+            margin: 0;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Prevent top property from animating */
+        .carousel-container.envelope-opened .envelope-slide.opened,
+        .carousel-container.envelope-opened.card-visible .envelope-slide.opened {
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.8s ease !important;
+        }
+
+        /* Keep envelope visible when card is shown - make it bigger */
+        .carousel-container.envelope-opened.card-visible .envelope-slide.opened {
+            top: 50% !important;
+            transform: translate(-50%, -50%) scale(1.5) translateZ(0);
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        /* Scale up envelope body and flap when opened */
+        .carousel-container.envelope-opened.card-visible .envelope-slide.opened .envelope {
+            transform: scale(1);
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Ensure envelope elements are visible */
+        .carousel-container.envelope-opened .envelope-slide.opened .envelope-body,
+        .carousel-container.envelope-opened .envelope-slide.opened .envelope-flap {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .carousel-container.envelope-opened .envelope-slide.opened .envelope {
+            margin: 0 auto;
+        }
+
+        .carousel-container.envelope-opened .nav-button {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .carousel-container.envelope-opened .anniversary-header {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Close Button */
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 2px solid rgba(255, 182, 193, 0.6);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff9eb5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 103;
+            backdrop-filter: blur(10px);
+            pointer-events: auto;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* Show close button when card is opened */
+        .carousel-container.envelope-opened .card.show .close-button {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        
+        .carousel-container.envelope-opened .close-button {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .close-button:hover {
+            background: rgba(255, 182, 193, 0.2);
+            border-color: #ff9eb5;
+            transform: scale(1.15);
+            box-shadow: 0 6px 25px rgba(255, 158, 181, 0.4);
+            color: #ff69b4;
+        }
+
+        .close-button:active {
+            transform: scale(0.9);
+        }
+        
+        /* Back Button (keeping for compatibility) */
+        .back-button {
+            display: none !important;
+        }
+
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #ff9eb5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            font-family: Arial, sans-serif;
+        }
+        
+        .dark-mode-toggle::before {
+            content: '◐';
+            font-size: 24px;
+        }
+        
+        body.dark-mode .dark-mode-toggle::before {
+            content: '◉';
+        }
+
+        .dark-mode-toggle:hover {
+            background: rgba(255, 255, 255, 1);
+            border-color: #ff9eb5;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .dark-mode-toggle:active {
+            transform: scale(0.95);
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: rgba(30, 30, 50, 0.95);
+            border-color: rgba(255, 182, 193, 0.5);
+            color: #ff9eb5;
+        }
+
+        body.dark-mode .dark-mode-toggle:hover {
+            background: rgba(40, 40, 60, 1);
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .audio-toggle {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #ff9eb5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            font-family: Arial, sans-serif;
+        }
+        
+        .audio-toggle::before {
+            content: '♪';
+            font-size: 24px;
+        }
+        
+        .audio-toggle.playing::before {
+            content: '♫';
+        }
+        
+        .audio-toggle.muted::before {
+            content: '⊘';
+            opacity: 0.6;
+        }
+
+        .audio-toggle:hover {
+            background: rgba(255, 255, 255, 1);
+            border-color: #ff9eb5;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .audio-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .audio-toggle.playing {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        body.dark-mode .audio-toggle {
+            background: rgba(30, 30, 50, 0.95);
+            border-color: rgba(255, 182, 193, 0.5);
+            color: #ff9eb5;
+        }
+
+        body.dark-mode .audio-toggle:hover {
+            background: rgba(40, 40, 60, 1);
+        }
+
+        .carousel-container.envelope-opened .audio-controls {
+            opacity: 0.7;
+        }
+
+        /* Hidden audio element */
+        #backgroundMusic {
+            display: none;
+        }
+
+        /* Click Particles */
+        .click-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            color: #ff9eb5;
+            z-index: 9999;
+            animation: particleFloat 1s ease-out forwards;
+            user-select: none;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--random-x), var(--random-y)) scale(0.3) rotate(360deg);
+            }
+        }
+
+        /* Slideshow Toggle Button */
+        .slideshow-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #ff9eb5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        .slideshow-toggle::before {
+            content: '▶';
+            font-size: 18px;
+        }
+
+        .slideshow-toggle.active::before {
+            content: '⏸';
+        }
+
+        .slideshow-toggle:hover {
+            background: rgba(255, 255, 255, 1);
+            border-color: #ff9eb5;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .slideshow-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .slideshow-toggle.active {
+            background: rgba(255, 182, 193, 0.2);
+            border-color: #ff9eb5;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        body.dark-mode .slideshow-toggle {
+            background: rgba(30, 30, 50, 0.95);
+            border-color: rgba(255, 182, 193, 0.5);
+            color: #ff9eb5;
+        }
+
+        body.dark-mode .slideshow-toggle:hover {
+            background: rgba(40, 40, 60, 1);
+        }
+
+        .envelope {
+            position: relative;
+            transition: transform 0.3s ease;
+            transform-style: preserve-3d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Large rose (center) */
+        .envelope-slide.center .envelope {
+            width: 300px;
+            height: 400px;
+        }
+
+        /* Small rose (sides) */
+        .envelope-slide.prev .envelope,
+        .envelope-slide.next .envelope {
+            width: 180px;
+            height: 240px;
+        }
+
+        .envelope:hover {
+            transform: translateY(-8px) rotateY(8deg) scale(1.02);
+            filter: brightness(1.05);
+        }
+
+        .envelope-slide.center .envelope:hover {
+            transform: translateY(-8px) rotateY(8deg) scale(1.05);
+        }
+
+        .envelope.spinning {
+            animation: spin 2s ease-in-out;
+        }
+
+        @keyframes spin {
+            0% { transform: rotateY(0deg) rotateX(0deg) translateY(0); }
+            25% { transform: rotateY(90deg) rotateX(10deg) translateY(-10px); }
+            50% { transform: rotateY(180deg) rotateX(0deg) translateY(-5px); }
+            75% { transform: rotateY(270deg) rotateX(-10deg) translateY(-10px); }
+            100% { transform: rotateY(360deg) rotateX(0deg) translateY(0); }
+        }
+
+        /* Rose Container - holds the message */
+        .envelope-body {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            background: transparent;
+            border-radius: 15px;
+            box-shadow: none;
+            z-index: 1;
+            border: none;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(-50%) scale(0.8);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .envelope.open .envelope-body {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .envelope-body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        /* Large rose body */
+        .envelope-slide.center .envelope-body {
+            height: 200px;
+            min-height: 200px;
+        }
+
+        /* Small rose body */
+        .envelope-slide.prev .envelope-body,
+        .envelope-slide.next .envelope-body {
+            height: 120px;
+            min-height: 120px;
+        }
+
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: transparent;
+        }
+
+        /* Rose Petals Container */
+        .envelope-flap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+        }
+
+        /* Rose Bud (closed state) */
+        .rose-bud {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            transition: all 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .envelope-slide.prev .rose-bud,
+        .envelope-slide.next .rose-bud {
+            width: 72px;
+            height: 72px;
+        }
+
+        /* Rose Petals */
+        .rose-petal {
+            position: absolute;
+            background: linear-gradient(135deg, 
+                #ff69b4 0%, 
+                #ff1493 30%, 
+                #ff69b4 60%, 
+                #dc143c 100%);
+            border-radius: 50% 0 50% 0;
+            box-shadow: 
+                0 5px 15px rgba(220, 20, 60, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.3);
+            transform-origin: center center;
+            transition: all 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Outer petals (closed) */
+        .rose-petal.petal-1 {
+            width: 60px;
+            height: 60px;
+            top: 10px;
+            left: 30px;
+            transform: rotate(-45deg);
+        }
+
+        .rose-petal.petal-2 {
+            width: 60px;
+            height: 60px;
+            top: 10px;
+            right: 30px;
+            transform: rotate(45deg);
+        }
+
+        .rose-petal.petal-3 {
+            width: 60px;
+            height: 60px;
+            bottom: 10px;
+            left: 30px;
+            transform: rotate(45deg);
+        }
+
+        .rose-petal.petal-4 {
+            width: 60px;
+            height: 60px;
+            bottom: 10px;
+            right: 30px;
+            transform: rotate(-45deg);
+        }
+
+        /* Inner petals */
+        .rose-petal.petal-5 {
+            width: 50px;
+            height: 50px;
+            top: 35px;
+            left: 35px;
+            transform: rotate(0deg);
+            background: linear-gradient(135deg, 
+                #ff1493 0%, 
+                #dc143c 50%, 
+                #ff1493 100%);
+        }
+
+        .rose-petal.petal-6 {
+            width: 45px;
+            height: 45px;
+            top: 37.5px;
+            left: 37.5px;
+            transform: rotate(30deg);
+            background: linear-gradient(135deg, 
+                #ff69b4 0%, 
+                #ff1493 100%);
+        }
+
+        /* Small rose petals */
+        .envelope-slide.prev .rose-petal,
+        .envelope-slide.next .rose-petal {
+            width: 36px;
+            height: 36px;
+        }
+
+        .envelope-slide.prev .rose-petal.petal-5,
+        .envelope-slide.next .rose-petal.petal-5 {
+            width: 30px;
+            height: 30px;
+            top: 21px;
+            left: 21px;
+        }
+
+        .envelope-slide.prev .rose-petal.petal-6,
+        .envelope-slide.next .rose-petal.petal-6 {
+            width: 27px;
+            height: 27px;
+            top: 22.5px;
+            left: 22.5px;
+        }
+
+        /* Rose blooms when opened */
+        .envelope.open .rose-petal.petal-1 {
+            transform: rotate(-45deg) translate(-40px, -40px) scale(1.2);
+        }
+
+        .envelope.open .rose-petal.petal-2 {
+            transform: rotate(45deg) translate(40px, -40px) scale(1.2);
+        }
+
+        .envelope.open .rose-petal.petal-3 {
+            transform: rotate(45deg) translate(-40px, 40px) scale(1.2);
+        }
+
+        .envelope.open .rose-petal.petal-4 {
+            transform: rotate(-45deg) translate(40px, 40px) scale(1.2);
+        }
+
+        .envelope.open .rose-petal.petal-5 {
+            transform: rotate(0deg) scale(1.3);
+        }
+
+        .envelope.open .rose-petal.petal-6 {
+            transform: rotate(30deg) scale(1.2);
+        }
+
+        /* Rose Stem */
+        .rose-stem {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            background: linear-gradient(to bottom, 
+                #228b22 0%, 
+                #32cd32 50%, 
+                #228b22 100%);
+            border-radius: 4px;
+            box-shadow: 
+                0 2px 5px rgba(0, 0, 0, 0.2),
+                inset 0 0 10px rgba(34, 139, 34, 0.3);
+            z-index: 0;
+        }
+
+        .envelope-slide.center .rose-stem {
+            height: 200px;
+        }
+
+        .envelope-slide.prev .rose-stem,
+        .envelope-slide.next .rose-stem {
+            height: 120px;
+            width: 5px;
+        }
+
+        /* Rose Leaves */
+        .rose-leaf {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, 
+                #228b22 0%, 
+                #32cd32 100%);
+            border-radius: 0 100% 0 100%;
+            box-shadow: 
+                0 2px 5px rgba(0, 0, 0, 0.2),
+                inset 0 0 5px rgba(34, 139, 34, 0.3);
+            z-index: 1;
+        }
+
+        .envelope-slide.center .rose-leaf {
+            width: 30px;
+            height: 30px;
+        }
+
+        .envelope-slide.prev .rose-leaf,
+        .envelope-slide.next .rose-leaf {
+            width: 18px;
+            height: 18px;
+        }
+
+        .rose-leaf.leaf-1 {
+            left: 45%;
+            bottom: 60px;
+            transform: rotate(-30deg);
+        }
+
+        .rose-leaf.leaf-2 {
+            right: 45%;
+            bottom: 80px;
+            transform: rotate(30deg);
+        }
+
+        /* Rose Content Area (title/text on rose) */
+        .envelope-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            text-align: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            width: 100%;
+            pointer-events: none;
+            text-shadow: 
+                0 2px 8px rgba(0, 0, 0, 0.5),
+                0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .envelope.open .envelope-content {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8);
+            pointer-events: none;
+        }
+
+        .envelope-icon {
+            display: block;
+            animation: bounce 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5)) drop-shadow(0 2px 5px rgba(255, 255, 255, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover .envelope-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Large envelope icon */
+        .envelope-slide.center .envelope-icon {
+            font-size: 58px;
+            margin-bottom: 12px;
+        }
+
+        /* Small envelope icon */
+        .envelope-slide.prev .envelope-icon,
+        .envelope-slide.next .envelope-icon {
+            font-size: 35px;
+            margin-bottom: 7px;
+        }
+
+        .envelope-title {
+            font-weight: 700;
+            text-shadow: 
+                0 3px 15px rgba(0, 0, 0, 0.5),
+                0 1px 3px rgba(0, 0, 0, 0.3),
+                0 0 10px rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.5px;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover .envelope-title {
+            transform: translateY(-2px);
+        }
+
+        /* Large envelope title */
+        .envelope-slide.center .envelope-title {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        /* Small envelope title */
+        .envelope-slide.prev .envelope-title,
+        .envelope-slide.next .envelope-title {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .open-text {
+            font-weight: 400;
+            opacity: 0.98;
+            text-transform: uppercase;
+            text-shadow: 
+                0 2px 8px rgba(0, 0, 0, 0.4),
+                0 1px 3px rgba(0, 0, 0, 0.2),
+                0 0 5px rgba(255, 255, 255, 0.15);
+            letter-spacing: 0.1em;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .envelope:hover .open-text {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        /* Large envelope text */
+        .envelope-slide.center .open-text {
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        /* Small envelope text */
+        .envelope-slide.prev .open-text,
+        .envelope-slide.next .open-text {
+            font-size: 8px;
+            letter-spacing: 2px;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Envelope opening animation - removed conflicting rule */
+        /* This was causing the envelope to disappear when opened */
+
+        /* Navigation Buttons */
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ff9eb5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 1);
+            border-color: #ff9eb5;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .nav-button.prev {
+            left: 10px;
+        }
+
+        .nav-button.next {
+            right: 10px;
+        }
+
+        .nav-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: translateY(-50%);
+        }
+
+        .nav-button:disabled:hover {
+            transform: translateY(-50%) scale(1);
+        }
+
+        /* Subtle background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 192, 203, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 228, 225, 0.1) 0%, transparent 50%);
+            background-size: 100% 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 0;
+            max-width: 600px;
+            width: 100%;
+            margin: 20px auto 0;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px) scale(0.9);
+            transition: opacity 0.8s ease-out 0.3s, transform 0.8s ease-out 0.3s, padding 0.8s ease-out 0.3s;
+            pointer-events: none;
+            max-height: 0;
+            overflow: hidden;
+            transform-origin: center center;
+        }
+
+        /* Immediately hide card when envelope is closed - no transition */
+        .carousel-container:not(.envelope-opened) .card {
+            transition: none !important;
+        }
+
+        .card.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            max-height: 2000px;
+            padding: 50px 40px;
+            margin-top: 30px;
+        }
+
+        /* Position card inside envelope body when opened - Landscape layout */
+        .carousel-container.envelope-opened .card.show {
+            position: fixed !important;
+            margin: 0;
+            z-index: 101;
+            overflow-y: visible;
+            overflow-x: hidden;
+            padding: 30px 35px;
+            padding-top: 60px; /* Extra padding at top for back button */
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 12px;
+            box-shadow: 
+                inset 0 2px 10px rgba(0, 0, 0, 0.1),
+                0 4px 20px rgba(0, 0, 0, 0.15);
+            /* Landscape layout - wider, shorter */
+            width: 70vw;
+            max-width: 800px;
+            max-height: none;
+            min-height: fit-content;
+            height: auto;
+            /* Hide scrollbar */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            /* Animation handled by JavaScript - transform origin for smooth scaling */
+            transform-origin: center center;
+        }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .carousel-container.envelope-opened .card.show::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide cards immediately when envelope is closed */
+        .carousel-container:not(.envelope-opened) .card.show {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+
+        /* Adjust card content sizes when inside envelope - larger */
+        .carousel-container.envelope-opened .card.show .greeting {
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .carousel-container.envelope-opened .card.show .message {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .carousel-container.envelope-opened .card.show .message p {
+            margin-bottom: 15px;
+        }
+
+        .carousel-container.envelope-opened .card.show .signature {
+            font-size: 22px;
+            margin-top: 25px;
+        }
+
+        .carousel-container.envelope-opened .card.show .date {
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* Make envelope body container for the card */
+        .carousel-container.envelope-opened .envelope-slide.opened .envelope-body {
+            position: relative;
+            overflow: visible;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .greeting {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: #d4a5a5;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            font-weight: 400;
+            animation: fadeIn 1.2s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            line-height: 1.8;
+            color: #4a4a4a;
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: fadeIn 1.2s ease-out 0.6s both;
+        }
+
+        .message p {
+            margin-bottom: 25px;
+        }
+
+        .message p:last-child {
+            margin-bottom: 0;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #b8868b;
+            margin-top: 50px;
+            font-style: italic;
+            animation: fadeIn 1.2s ease-out 0.9s both;
+        }
+
+        .heart {
+            display: inline-block;
+            color: #ff9eb5;
+            font-size: 20px;
+            margin: 0 8px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: #999;
+            margin-top: 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: fadeIn 1.2s ease-out 1.2s both;
+        }
+
+        /* Cursor Trail Hearts */
+        .cursor-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 16px;
+            color: rgba(255, 158, 181, 0.8);
+            transform: translate(-50%, -50%);
+            animation: cursorHeartFade 1s ease-out forwards;
+            user-select: none;
+        }
+        
+        @keyframes cursorHeartFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3) rotate(360deg);
+            }
+        }
+
+        /* Floating hearts decoration */
+        .floating-heart {
+            position: fixed;
+            color: rgba(255, 182, 193, 0.3);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .anniversary-title {
+                font-size: 36px;
+                margin-bottom: 10px;
+            }
+
+            .romantic-quote {
+                font-size: 20px;
+                min-height: 35px;
+            }
+
+            .anniversary-header {
+                margin-bottom: 20px;
+            }
+
+            .carousel-container {
+                max-width: 700px;
+            }
+
+            .carousel-wrapper {
+                height: 420px;
+            }
+
+            /* Large rose (center) */
+            .envelope-slide.center .envelope {
+                width: 250px;
+                height: 350px;
+            }
+
+            .envelope-slide.center .envelope-body {
+                height: 170px;
+            }
+
+            .envelope-slide.center .rose-stem {
+                height: 170px;
+            }
+
+            .envelope-slide.center .envelope-icon {
+                font-size: 48px;
+                margin-bottom: 10px;
+            }
+
+            .envelope-slide.center .envelope-title {
+                font-size: 24px;
+            }
+
+            .envelope-slide.center .open-text {
+                font-size: 11px;
+            }
+
+            /* Small rose (sides) */
+            .envelope-slide.prev .envelope,
+            .envelope-slide.next .envelope {
+                width: 150px;
+                height: 210px;
+            }
+
+            .envelope-slide.prev .envelope-body,
+            .envelope-slide.next .envelope-body {
+                height: 100px;
+            }
+
+            .envelope-slide.prev .rose-stem,
+            .envelope-slide.next .rose-stem {
+                height: 100px;
+            }
+
+            .envelope-slide.prev .envelope-content,
+            .envelope-slide.next .envelope-content {
+                bottom: 14px;
+            }
+
+            .envelope-slide.prev .envelope-icon,
+            .envelope-slide.next .envelope-icon {
+                font-size: 29px;
+                margin-bottom: 6px;
+            }
+
+            .envelope-slide.prev .envelope-title,
+            .envelope-slide.next .envelope-title {
+                font-size: 14px;
+            }
+
+            .envelope-slide.prev .open-text,
+            .envelope-slide.next .open-text {
+                font-size: 7px;
+            }
+
+            /* Position adjustments */
+            .envelope-slide.prev {
+                transform: translateX(-220px) scale(0.6) translateZ(-200px);
+            }
+
+            .envelope-slide.next {
+                transform: translateX(220px) scale(0.6) translateZ(-200px);
+            }
+
+            .nav-button {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .card.show {
+                padding: 40px 30px;
+            }
+
+            .greeting {
+                font-size: 14px;
+                letter-spacing: 2px;
+            }
+
+            .message {
+                font-size: 22px;
+                line-height: 1.6;
+            }
+
+            .signature {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .anniversary-title {
+                font-size: 28px;
+                margin-bottom: 8px;
+                letter-spacing: 1px;
+            }
+
+            .romantic-quote {
+                font-size: 16px;
+                min-height: 30px;
+                padding: 0 10px;
+            }
+
+            .anniversary-header {
+                margin-bottom: 15px;
+            }
+
+            .carousel-container {
+                max-width: 100%;
+            }
+
+            .carousel-wrapper {
+                height: 360px;
+            }
+
+            /* Large rose (center) */
+            .envelope-slide.center .envelope {
+                width: 220px;
+                height: 300px;
+            }
+
+            .envelope-slide.center .envelope-body {
+                height: 150px;
+            }
+
+            .envelope-slide.center .rose-stem {
+                height: 150px;
+            }
+
+            .envelope-slide.center .envelope-content {
+                bottom: 20px;
+            }
+
+            .envelope-slide.center .envelope-icon {
+                font-size: 42px;
+                margin-bottom: 9px;
+            }
+
+            .envelope-slide.center .envelope-title {
+                font-size: 22px;
+            }
+
+            .envelope-slide.center .open-text {
+                font-size: 10px;
+                letter-spacing: 2.5px;
+            }
+
+            /* Small rose (sides) */
+            .envelope-slide.prev .envelope,
+            .envelope-slide.next .envelope {
+                width: 132px;
+                height: 180px;
+            }
+
+            .envelope-slide.prev .envelope-body,
+            .envelope-slide.next .envelope-body {
+                height: 90px;
+            }
+
+            .envelope-slide.prev .rose-stem,
+            .envelope-slide.next .rose-stem {
+                height: 90px;
+            }
+
+            .envelope-slide.prev .envelope-content,
+            .envelope-slide.next .envelope-content {
+                bottom: 12px;
+            }
+
+            .envelope-slide.prev .envelope-icon,
+            .envelope-slide.next .envelope-icon {
+                font-size: 25px;
+                margin-bottom: 5px;
+            }
+
+            .envelope-slide.prev .envelope-title,
+            .envelope-slide.next .envelope-title {
+                font-size: 13px;
+            }
+
+            .envelope-slide.prev .open-text,
+            .envelope-slide.next .open-text {
+                font-size: 6px;
+                letter-spacing: 1.5px;
+            }
+
+            /* Position adjustments */
+            .envelope-slide.prev {
+                transform: translateX(-180px) scale(0.6) translateZ(-200px);
+            }
+
+            .envelope-slide.next {
+                transform: translateX(180px) scale(0.6) translateZ(-200px);
+            }
+
+            .nav-button {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .nav-button.prev {
+                left: 5px;
+            }
+
+            .nav-button.next {
+                right: 5px;
+            }
+
+            .card.show {
+                padding: 30px 20px;
+            }
+
+            .carousel-container.envelope-opened .card.show {
+                width: calc(100% - 20px);
+                max-width: 100%;
+                bottom: 10%;
+                top: auto;
+                max-height: 45vh;
+            }
+
+            .carousel-container.envelope-opened.card-visible .envelope-slide.opened {
+                top: 15%;
+                transform: translate(-50%, -50%) scale(0.8) translateZ(0);
+            }
+
+            .message {
+                font-size: 20px;
+            }
+
+            .back-button {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+                top: 20px;
+                left: 20px;
+            }
+
+            .dark-mode-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+                top: 20px;
+                right: 20px;
+            }
+
+            .audio-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-heart" style="left: 10%; animation-delay: 0s;">♥</div>
+    <div class="floating-heart" style="left: 20%; animation-delay: 2s;">♥</div>
+    <div class="floating-heart" style="left: 30%; animation-delay: 4s;">♥</div>
+    <div class="floating-heart" style="left: 70%; animation-delay: 6s;">♥</div>
+    <div class="floating-heart" style="left: 80%; animation-delay: 8s;">♥</div>
+    <div class="floating-heart" style="left: 90%; animation-delay: 10s;">♥</div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode"></button>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button class="audio-toggle" id="audioToggle" title="Toggle Music"></button>
+    </div>
+
+    <!-- Slideshow Toggle -->
+    <button class="slideshow-toggle" id="slideshowToggle" title="Toggle Slideshow Mode"></button>
+
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop autoplay preload="auto">
+        <source src="music1.mp3" type="audio/mpeg">
+        <source src="music.ogg" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="carousel-container" id="carouselContainer">
+        <!-- Title Header -->
+        <div class="anniversary-header">
+            <h1 class="anniversary-title">Happy valentines & monthsary babi ♥</h1>
+            <div class="romantic-quote" id="romanticQuote">"You are my today and all of my tomorrows."</div>
+        </div>
+
+        <button class="close-button" id="closeBtn">×</button>
+        <button class="back-button" id="backBtn">←</button>
+        <button class="nav-button prev" id="prevBtn">‹</button>
+        <button class="nav-button next" id="nextBtn">›</button>
+        
+        <div class="carousel-wrapper">
+            <div class="envelopes-slider" id="slider">
+                <!-- Rose 1 -->
+                <div class="envelope-slide">
+                    <div class="envelope" data-envelope="0">
+                        <div class="rose-stem"></div>
+                        <div class="rose-leaf leaf-1"></div>
+                        <div class="rose-leaf leaf-2"></div>
+                        <div class="envelope-flap">
+                            <div class="rose-bud">
+                                <div class="rose-petal petal-1"></div>
+                                <div class="rose-petal petal-2"></div>
+                                <div class="rose-petal petal-3"></div>
+                                <div class="rose-petal petal-4"></div>
+                                <div class="rose-petal petal-5"></div>
+                                <div class="rose-petal petal-6"></div>
+                            </div>
+                        </div>
+                        <div class="envelope-body"></div>
+                        <div class="envelope-content">
+                            <div class="envelope-title"></div>
+                            <div class="open-text">Click me</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rose 2 -->
+                <div class="envelope-slide">
+                    <div class="envelope" data-envelope="1">
+                        <div class="rose-stem"></div>
+                        <div class="rose-leaf leaf-1"></div>
+                        <div class="rose-leaf leaf-2"></div>
+                        <div class="envelope-flap">
+                            <div class="rose-bud">
+                                <div class="rose-petal petal-1"></div>
+                                <div class="rose-petal petal-2"></div>
+                                <div class="rose-petal petal-3"></div>
+                                <div class="rose-petal petal-4"></div>
+                                <div class="rose-petal petal-5"></div>
+                                <div class="rose-petal petal-6"></div>
+                            </div>
+                        </div>
+                        <div class="envelope-body"></div>
+                        <div class="envelope-content">
+                            <div class="envelope-title"></div>
+                            <div class="open-text">Click me</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rose 3 -->
+                <div class="envelope-slide">
+                    <div class="envelope" data-envelope="2">
+                        <div class="rose-stem"></div>
+                        <div class="rose-leaf leaf-1"></div>
+                        <div class="rose-leaf leaf-2"></div>
+                        <div class="envelope-flap">
+                            <div class="rose-bud">
+                                <div class="rose-petal petal-1"></div>
+                                <div class="rose-petal petal-2"></div>
+                                <div class="rose-petal petal-3"></div>
+                                <div class="rose-petal petal-4"></div>
+                                <div class="rose-petal petal-5"></div>
+                                <div class="rose-petal petal-6"></div>
+                            </div>
+                        </div>
+                        <div class="envelope-body"></div>
+                        <div class="envelope-content">
+                            <div class="envelope-title"></div>
+                            <div class="open-text">Click me</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Cards -->
+    <div class="card" id="card0">
+        <button class="close-button" id="closeBtn0">×</button>
+        <button class="back-button" id="backBtn">←</button>
+        <div class="message">
+            <p>
+                Happy valentines & 14th monthsary mahal ko 
+            </p>
+            <p>
+                pasensya kana kung eto lang yung naibigay ko for you, but I hope you know that I put all my love and effort into making this for you.
+            </p>
+        </div>
+        <div class="signature">Your babi kean pogi</div>
+    </div>
+
+    <div class="card" id="card1">
+        <button class="close-button" id="closeBtn1">×</button>
+        <button class="back-button" id="backBtn1">←</button>
+        <div class="message">
+            <p>
+                Maraming salamat sa lahat ng pagmamahal, suporta, at saya na binibigay mo sa akin araw-araw
+            </p>
+            <p>
+                na kahit minsan e nagkakaroon tayo ng maliit na tampuhan, at hindi pagkakaintindihan, still e nandyan ka pa rin para sa akin, 
+            </p>
+            <p>
+                Mahal na mahal kita babi, and I promise to always cherish and love you with all my heart.
+            </p>
+        </div>
+        <div class="signature">Happy valentines babi, i hope e magustuhan mo 'to</div>
+    </div>
+
+    <div class="card" id="card2">
+        <button class="close-button" id="closeBtn2">×</button>
+        <button class="back-button" id="backBtn2">←</button>
+        <div class="message">
+            <p>
+                Thank you babi, for being my home 
+            </p>
+            <p>
+                Thankyou sa mga araw na kahit pagod ka, stressed sa pagnunursing, e nandyan ka pa rin para sa akin, and you still manage to make time for us to spend time together, kahit na sa simpleng panood lang ng movies, or kahit na sa simpleng kwentuhan lang, e napapasaya mo pa rin ako, and I really appreciate that.
+            </p>
+            <p>
+                Thank you for being the most beautiful part of my life, sana mahal ko e makagawa na tayo ng memories together, and I hope na kahit anong mangyari, e lagi tayong magkasama, and I will always love you with all my heart.
+            </p>
+        </div>
+        <div class="signature">Happy valentines & happy monthsary ulit mahal ko, mahal na mahal kita palagi</div>
+    </div>
+
+    <script>
+        // ========== DARK MODE FUNCTIONALITY ==========
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        
+        // Check for saved dark mode preference
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        if (isDarkMode) {
+            body.classList.add('dark-mode');
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+        });
+
+        // ========== AUDIO FUNCTIONALITY ==========
+        const audioToggle = document.getElementById('audioToggle');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        let isPlaying = false;
+        
+        // Set volume to a comfortable level
+        backgroundMusic.volume = 0.5;
+        
+        // Default to playing - only check localStorage if user explicitly disabled it
+        const savedAudioState = localStorage.getItem('audioEnabled');
+        const shouldAutoPlay = savedAudioState !== 'false'; // Default to true unless explicitly false
+        
+        // Set initial visual state to playing
+        audioToggle.classList.add('playing');
+        audioToggle.classList.remove('muted');
+        
+        // Try to auto-play on page load
+        function tryAutoPlay() {
+            if (!shouldAutoPlay) {
+                return; // Don't auto-play if user previously disabled it
+            }
+            
+            const playPromise = backgroundMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // Auto-play started successfully
+                    isPlaying = true;
+                    audioToggle.classList.add('playing');
+                    audioToggle.classList.remove('muted');
+                    localStorage.setItem('audioEnabled', 'true');
+                }).catch((error) => {
+                    // Auto-play was prevented by browser
+                    console.log('Auto-play prevented:', error);
+                    isPlaying = false;
+                    // Keep visual state as playing, will update on interaction
+                });
+            }
+        }
+        
+        // Try auto-play immediately on page load (multiple attempts)
+        if (shouldAutoPlay) {
+            // Wait for audio element to be ready
+            if (backgroundMusic.readyState >= 2) {
+                tryAutoPlay();
+            } else {
+                backgroundMusic.addEventListener('canplaythrough', () => {
+                    tryAutoPlay();
+                }, { once: true });
+            }
+            
+            // Try multiple times to ensure it plays
+            setTimeout(() => {
+                if (!isPlaying) {
+                    tryAutoPlay();
+                }
+            }, 100);
+            
+            setTimeout(() => {
+                if (!isPlaying) {
+                    tryAutoPlay();
+                }
+            }, 500);
+            
+            setTimeout(() => {
+                if (!isPlaying) {
+                    tryAutoPlay();
+                }
+            }, 1000);
+        }
+        
+        // Also try on any user interaction (click, touch, mousemove) as fallback
+        let audioEnabledOnce = false;
+        function enableAudioOnInteraction() {
+            if (!isPlaying && !audioEnabledOnce) {
+                tryAutoPlay();
+                audioEnabledOnce = true;
+            }
+        }
+        
+        // Try on multiple interaction types
+        document.addEventListener('click', enableAudioOnInteraction, { once: true });
+        document.addEventListener('touchstart', enableAudioOnInteraction, { once: true });
+        document.addEventListener('mousemove', enableAudioOnInteraction, { once: true });
+        document.addEventListener('keydown', enableAudioOnInteraction, { once: true });
+        
+        // Also try when page becomes visible (user switches tabs back)
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !isPlaying) {
+                tryAutoPlay();
+            }
+        });
+        
+        // Toggle audio on button click
+        audioToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                audioToggle.classList.remove('playing');
+                audioToggle.classList.add('muted');
+                isPlaying = false;
+                localStorage.setItem('audioEnabled', 'false');
+            } else {
+                backgroundMusic.play().then(() => {
+                    audioToggle.classList.add('playing');
+                    audioToggle.classList.remove('muted');
+                    isPlaying = true;
+                    localStorage.setItem('audioEnabled', 'true');
+                }).catch(() => {
+                    alert('Please interact with the page first to enable audio.');
+                });
+            }
+        });
+        
+        // Update audio button when music ends (shouldn't happen with loop, but just in case)
+        backgroundMusic.addEventListener('ended', () => {
+            audioToggle.classList.remove('playing');
+            audioToggle.classList.add('muted');
+            isPlaying = false;
+        });
+
+        // ========== CURSOR TRAIL HEARTS ==========
+        let lastHeartTime = 0;
+        const heartTrailDelay = 50; // Delay between hearts in milliseconds
+        
+        function createCursorHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'cursor-heart';
+            heart.textContent = '♥';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            
+            // Random size variation
+            const size = 12 + Math.random() * 8;
+            heart.style.fontSize = size + 'px';
+            
+            // Random color variation
+            const colors = [
+                'rgba(255, 158, 181, 0.8)',
+                'rgba(255, 182, 193, 0.8)',
+                'rgba(255, 192, 203, 0.8)',
+                'rgba(255, 105, 180, 0.8)'
+            ];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(heart);
+            
+            // Remove after animation
+            setTimeout(() => {
+                heart.remove();
+            }, 1000);
+        }
+        
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastHeartTime > heartTrailDelay) {
+                createCursorHeart(e.clientX, e.clientY);
+                lastHeartTime = now;
+            }
+        });
+
+        // ========== 3D CAROUSEL FUNCTIONALITY ==========
+        const carouselContainer = document.getElementById('carouselContainer');
+        const slider = document.getElementById('slider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const backBtn = document.getElementById('backBtn');
+        const backBtn1 = document.getElementById('backBtn1');
+        const backBtn2 = document.getElementById('backBtn2');
+        const slides = document.querySelectorAll('.envelope-slide');
+        const envelopes = document.querySelectorAll('.envelope');
+        const cards = [document.getElementById('card0'), document.getElementById('card1'), document.getElementById('card2')];
+        
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+        const openedEnvelopes = new Set();
+        let currentOpenedSlide = null;
+
+        // Update carousel positions
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                // Remove all position classes
+                slide.classList.remove('center', 'prev', 'next', 'hidden');
+                
+                if (index === currentIndex) {
+                    // Current slide is center
+                    slide.classList.add('center');
+                } else if (index === (currentIndex + 1) % totalSlides) {
+                    // Next slide is on the right
+                    slide.classList.add('next');
+                } else if (index === (currentIndex - 1 + totalSlides) % totalSlides) {
+                    // Previous slide is on the left
+                    slide.classList.add('prev');
+                } else {
+                    // All other slides are hidden
+                    slide.classList.add('hidden');
+                }
+            });
+            
+            // Update navigation buttons
+            updateNavButtons();
+        }
+
+        // Update navigation buttons
+        function updateNavButtons() {
+            // Always enable buttons for circular carousel
+            prevBtn.disabled = false;
+            nextBtn.disabled = false;
+        }
+
+        // Navigate to previous
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        });
+
+        // Navigate to next
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        });
+
+        // Function to open envelope
+        function openEnvelope(envelope, index, slide) {
+            if (openedEnvelopes.has(index)) return;
+            
+            openedEnvelopes.add(index);
+            envelope.classList.add('open');
+            slide.classList.add('opened');
+            currentOpenedSlide = slide;
+            
+            // Show only this envelope, center it
+            carouselContainer.classList.add('envelope-opened');
+            document.body.classList.add('envelope-opened');
+            
+            // Add card-visible class to adjust envelope position
+            carouselContainer.classList.add('card-visible');
+            
+            // Position card inside envelope body
+            // Wait for envelope to be fully scaled and positioned
+            setTimeout(() => {
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        // Position card inside envelope body
+                        const envelopeBody = slide.querySelector('.envelope-body');
+                        if (!envelopeBody) return;
+                        
+                        const bodyRect = envelopeBody.getBoundingClientRect();
+                        const padding = 10;
+                        
+                        // Position card inside envelope body with padding
+                        const card = cards[index];
+                        if (!card) {
+                            console.error('Card not found for index:', index);
+                            return;
+                        }
+                        card.style.position = 'fixed';
+                        
+                        // Show card first to measure its actual content height
+                        cards[index].classList.add('show');
+                        
+                        // After card is rendered, position it to show full content
+                        requestAnimationFrame(() => {
+                            const cardRect = card.getBoundingClientRect();
+                            const actualCardHeight = cardRect.height;
+                            
+                            // Re-get body rect in case it changed
+                            const updatedBodyRect = envelopeBody.getBoundingClientRect();
+                            
+                            // Make card landscape (wider, shorter)
+                            const viewportWidth = window.innerWidth;
+                            const viewportHeight = window.innerHeight;
+                            
+                            // Landscape card dimensions
+                            const cardWidth = Math.min(viewportWidth * 0.7, 800); // 70% of viewport width
+                            
+                            card.style.width = cardWidth + 'px';
+                            card.style.maxWidth = cardWidth + 'px';
+                            // Remove max-height constraint to allow content to fit naturally
+                            card.style.maxHeight = 'none';
+                            card.style.height = 'auto';
+                            
+                            // Center horizontally and vertically in viewport
+                            const centerX = viewportWidth / 2;
+                            const centerY = viewportHeight / 2;
+                            card.style.left = centerX + 'px';
+                            card.style.top = centerY + 'px';
+                            
+                            // Set initial state for animation (small, centered)
+                            card.style.transform = 'translate(-50%, -50%) scale(0.3)';
+                            card.style.opacity = '0';
+                            card.style.transition = 'none'; // No transition initially
+                            
+                            // Force reflow to ensure initial state is applied
+                            card.offsetHeight;
+                            
+                            // Trigger animation by setting final state with transition
+                            requestAnimationFrame(() => {
+                                card.style.transition = 'transform 0.5s ease-out, opacity 0.5s ease-out';
+                                card.style.transform = 'translate(-50%, -50%) scale(1)';
+                                card.style.opacity = '1';
+                            });
+                            
+                            // Only show scroll if content exceeds viewport
+                            // Check if content height exceeds viewport
+                            requestAnimationFrame(() => {
+                                const finalCardHeight = card.getBoundingClientRect().height;
+                                if (finalCardHeight > viewportHeight * 0.9) {
+                                    card.style.overflowY = 'auto';
+                                } else {
+                                    card.style.overflowY = 'visible';
+                                }
+                                card.style.overflowX = 'hidden';
+                            });
+                        });
+                    });
+                });
+            }, 50);
+        }
+
+        // Function to close envelope
+        function closeEnvelope() {
+            if (currentOpenedSlide) {
+                // Hide all cards immediately - remove show class and hide completely
+                cards.forEach(card => {
+                    card.classList.remove('show');
+                    // Hide immediately to prevent white space
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                    card.style.visibility = 'hidden';
+                    card.style.position = '';
+                    card.style.top = '';
+                    card.style.left = '';
+                    card.style.width = '';
+                    card.style.maxWidth = '';
+                    card.style.maxHeight = '';
+                    card.style.height = '';
+                    card.style.transform = '';
+                    card.style.margin = '';
+                    card.style.zIndex = '';
+                    card.style.background = '';
+                    // Reset all inline styles completely
+                    setTimeout(() => {
+                        card.style.cssText = '';
+                        card.style.display = '';
+                    }, 300);
+                });
+                
+                // Remove open class from envelope to close the flap
+                const envelope = currentOpenedSlide.querySelector('.envelope');
+                if (envelope) {
+                    envelope.classList.remove('open');
+                }
+                
+                // Remove opened class from slide
+                currentOpenedSlide.classList.remove('opened');
+                const closedSlideIndex = Array.from(slides).indexOf(currentOpenedSlide);
+                
+                // Remove from openedEnvelopes set so it can be reopened
+                openedEnvelopes.delete(closedSlideIndex);
+                
+                currentOpenedSlide = null;
+                
+                // Remove envelope-opened class immediately
+                carouselContainer.classList.remove('envelope-opened', 'card-visible');
+                document.body.classList.remove('envelope-opened');
+                
+                // Ensure body doesn't have extra height
+                document.body.style.overflow = '';
+                document.body.style.height = '';
+                document.body.style.maxHeight = '';
+                
+                // Restore carousel state immediately
+                updateCarousel();
+            }
+        }
+
+        // Envelope click handler with spin effect (only center envelope)
+        envelopes.forEach((envelope, index) => {
+            envelope.addEventListener('click', function() {
+                // Only allow clicking center envelope
+                const slide = envelope.closest('.envelope-slide');
+                if (!slide.classList.contains('center')) return;
+                
+                openEnvelope(envelope, index, slide);
+            });
+
+            // Touch support
+            envelope.addEventListener('touchstart', function(e) {
+                const slide = envelope.closest('.envelope-slide');
+                if (!slide.classList.contains('center')) return;
+                
+                e.preventDefault();
+                openEnvelope(envelope, index, slide);
+            });
+        });
+
+        // Close button handlers
+        closeBtn.addEventListener('click', closeEnvelope);
+        const closeBtn0 = document.getElementById('closeBtn0');
+        const closeBtn1 = document.getElementById('closeBtn1');
+        const closeBtn2 = document.getElementById('closeBtn2');
+        if (closeBtn0) closeBtn0.addEventListener('click', closeEnvelope);
+        if (closeBtn1) closeBtn1.addEventListener('click', closeEnvelope);
+        if (closeBtn2) closeBtn2.addEventListener('click', closeEnvelope);
+        
+        // Back button handlers (for compatibility)
+        backBtn.addEventListener('click', closeEnvelope);
+        backBtn1.addEventListener('click', closeEnvelope);
+        backBtn2.addEventListener('click', closeEnvelope);
+        
+        // ========== SLIDESHOW MODE FUNCTIONALITY ==========
+        const slideshowToggle = document.getElementById('slideshowToggle');
+        let slideshowInterval = null;
+        let isSlideshowActive = false;
+        const slideshowDelay = 5000; // 5 seconds per slide
+        
+        function startSlideshow() {
+            if (isSlideshowActive) return;
+            
+            isSlideshowActive = true;
+            slideshowToggle.classList.add('active');
+            
+            // Close any open envelope first
+            if (currentOpenedSlide) {
+                closeEnvelope();
+            }
+            
+            // Start auto-rotation
+            slideshowInterval = setInterval(() => {
+                // Move to next slide
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateCarousel();
+                
+                // Create particles at center
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createParticle(centerX, centerY);
+                    }, i * 100);
+                }
+            }, slideshowDelay);
+        }
+        
+        function stopSlideshow() {
+            if (!isSlideshowActive) return;
+            
+            isSlideshowActive = false;
+            slideshowToggle.classList.remove('active');
+            
+            if (slideshowInterval) {
+                clearInterval(slideshowInterval);
+                slideshowInterval = null;
+            }
+        }
+        
+        slideshowToggle.addEventListener('click', () => {
+            if (isSlideshowActive) {
+                stopSlideshow();
+            } else {
+                startSlideshow();
+            }
+        });
+        
+        // Store original functions to wrap them
+        let originalOpenEnvelope = null;
+        let originalGoToSlide = null;
+        
+        // Wrap openEnvelope function after it's defined
+        setTimeout(() => {
+            if (typeof openEnvelope === 'function') {
+                originalOpenEnvelope = openEnvelope;
+                window.openEnvelope = function(...args) {
+                    stopSlideshow();
+                    return originalOpenEnvelope.apply(this, args);
+                };
+            }
+        }, 100);
+        
+        // Wrap navigation functions
+        prevBtn.addEventListener('click', () => stopSlideshow());
+        nextBtn.addEventListener('click', () => stopSlideshow());
+
+        // Initialize
+        updateCarousel();
+        
+        // ========== ROMANTIC QUOTES ROTATOR ==========
+        const romanticQuotes = [
+            "You are my today and all of my tomorrows.",
+            "Every moment with you is a treasure.",
+            "You are my sunshine, my happiness, and my everything.",
+            "Forever is not long enough with you.",
+            "You make my heart skip a beat.",
+            "I love you more than words can express.",
+            "You are my heart, my soul, my everything.",
+            "Together forever, always and always.",
+            "You are the best thing that ever happened to me.",
+            "My love for you grows stronger every day.",
+            "You complete me in every way possible.",
+            "You are my dream come true.",
+            "I fall in love with you every single day."
+        ];
+
+        const romanticQuoteElement = document.getElementById('romanticQuote');
+        let currentQuoteIndex = 0;
+
+        function rotateQuote() {
+            // Fade out
+            romanticQuoteElement.classList.add('fade-out');
+            
+            setTimeout(() => {
+                // Change quote
+                currentQuoteIndex = (currentQuoteIndex + 1) % romanticQuotes.length;
+                romanticQuoteElement.textContent = `"${romanticQuotes[currentQuoteIndex]}"`;
+                
+                // Fade in
+                romanticQuoteElement.classList.remove('fade-out');
+                romanticQuoteElement.classList.add('fade-in');
+                
+                setTimeout(() => {
+                    romanticQuoteElement.classList.remove('fade-in');
+                }, 800);
+            }, 800);
+        }
+
+        // Rotate quote every 5 seconds
+        setInterval(rotateQuote, 5000);
+
+        // Auto-start slideshow after page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                startSlideshow();
+            }, 2000); // Start after 2 seconds
+        });
+
+        // ========== DISABLE DEVELOPER TOOLS ==========
+        // Disable right-click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+Shift+C
+        document.addEventListener('keydown', function(e) {
+            // F12
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+Shift+I (Inspector)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+Shift+J (Console)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.key === 'j' || e.keyCode === 74)) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Ctrl+Shift+C (Element Inspector)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c' || e.keyCode === 67)) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Ctrl+U (View Source)
+            if (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.keyCode === 85)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
